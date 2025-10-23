@@ -125,7 +125,7 @@ prod.delete()
 
 ```
 
-1[!img](./evidencia/image.png)
+![img](./evidencia/image.png)
 
 
 
