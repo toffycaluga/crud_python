@@ -1,0 +1,28 @@
+from productos.models import Producto
+
+# a) Crear un producto
+p = Producto(
+    nombre="Carpa Premium 20m",
+    descripcion="Carpa de alta resistencia para 500 personas.",
+    precio=899999.90,
+    stock=3
+)
+p.save()
+p.id  # Verifica que tenga ID
+
+# b) Consultar el producto y mostrar detalles
+prod = Producto.objects.get(nombre="Carpa Premium 20m")
+prod.id, prod.nombre, prod.precio, prod.stock, prod.fecha_creacion
+
+# c) Modificar el precio y guardar
+prod.precio = 879999.90
+prod.save(update_fields=["precio"])
+
+# Confirmar cambio
+Producto.objects.get(pk=prod.pk).precio
+
+# d) Eliminar el producto
+prod.delete()
+
+# Verificar que ya no exista
+Producto.objects.filter(nombre="Carpa Premium 20m").exists()  # False
